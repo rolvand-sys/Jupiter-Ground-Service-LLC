@@ -1,0 +1,86 @@
+@import "tailwindcss";
+@source not "../docs";
+@source not "../dist";
+
+:root {
+  /* Primary: Jupiter Ground Service LLC Logo Greens (#2D9332 / #217125 / #41AD49) */
+  --cv-primary: #2D9332;
+  --cv-primary-dark: #217125;
+  --cv-primary-ink: #1C5F20;
+
+  /* Secondary: Crisp Green Highlights & Technical Neutrals (matching JGS circular emblem) */
+  --cv-gold: #41AD49;
+  --cv-gold-light: #7CE07E;
+  --cv-gold-ink: #1C5F20;
+  --cv-green: #2D9332;
+  --cv-green-dark: #217125;
+  --cv-accent: #41AD49;
+  --cv-accent-light: #EAF6EA;
+  --cv-gray: #4C544C;
+  --cv-sage: #41AD49;
+  --cv-sage-soft: #EAF6EA;
+  --cv-light-green: #7CE07E;
+
+  /* Deep Charcoal Surfaces matching JGS emblem dark backdrop (#181918 / #222422) */
+  --cv-dark-surface: #181918;
+  --cv-dark-card: #222422;
+
+  /* Clean Off-White Surfaces */
+  --cv-canvas: #F5F7F5;
+  --cv-surface: #FFFFFF;
+  --cv-border: #D5DDD5;
+  --cv-ink: #161816;
+  --cv-muted: #4C544C;
+}
+
+@theme {
+  --font-display: "Anton", Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+  --font-sans: "Roboto Slab", Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--cv-canvas);
+    color: var(--cv-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-weight: 400 !important;
+    letter-spacing: 0.015em;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.wood-grain-band {
+  background-color: var(--cv-dark-surface);
+  background-image:
+    radial-gradient(ellipse at 14% 18%, rgba(65, 173, 73, 0.22) 0%, transparent 56%),
+    radial-gradient(ellipse at 86% 80%, rgba(124, 224, 126, 0.14) 0%, transparent 54%);
+}
+
+@keyframes voiceBar {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0.45in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #161816 !important;
+  }
+}

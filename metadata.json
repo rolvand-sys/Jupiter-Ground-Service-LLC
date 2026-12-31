@@ -1,0 +1,10 @@
+{
+  "name": "BHL Tree and Land Services, LLC",
+  "description": "BHL Tree and Land Services, LLC | Veteran-Owned Tree Removal, Trimming, Stump Grinding, Lot Clearing, Grading & Fence Services in Palm Bay & Brevard County, FL\n326 Krefeld Rd NW, Palm Bay, FL 32907 · (321) 222-6786\nVeteran-Owned · Est. 2008 · 100+ Google Reviews · Free Estimates",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "capabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,279 @@
+import { Award, ExternalLink, Globe, MapPin, MessageSquare, Quote, ShieldCheck, Star } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
+import { useCms } from '../context/CmsContext';
+import {
+  JGS_FACEBOOK_URL,
+  JGS_GOOGLE_PROFILE_URL,
+} from '../data/defaultCms';
+
+export function ReviewsSection() {
+  const { language, t } = useLanguage();
+  const { cms } = useCms();
+  const sec = cms.sections.reviews;
+  const rating = cms.business.googleRating || 5.0;
+  const filledStars = Math.round(rating);
+  const hasReviews = cms.reviews.length > 0;
+
+  return (
+    <section
+      id="reviews"
+      className="wood-grain-band text-[#F5F7F5] py-16 sm:py-22 border-b border-[#41AD49]/40"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs sm:text-sm font-semibold text-[#7CE07E] uppercase tracking-wider font-sans">
+              {sec.kicker[language]}
+            </p>
+            <h2
+              className="font-display tracking-wide text-3xl sm:text-4xl lg:text-[2.75rem] text-white leading-[1.08] uppercase"
+              style={{ textWrap: 'balance' }}
+            >
+              {sec.title[language]}
+            </h2>
+            <p className="text-sm sm:text-base text-[#F5F7F5]/88 leading-relaxed">
+              {sec.subtitle[language]}
+            </p>
+          </div>
+
+          {cms.business.googleReviewCount > 0 && (
+            <div className="bg-[#222422] border border-[#41AD49]/55 rounded-xl px-5 py-4 flex items-center gap-4 shrink-0 self-start md:self-auto shadow-lg">
+              <div>
+                <p className="font-display text-3xl text-[#7CE07E] leading-none tabular-nums">
+                  {rating.toFixed(1)}
+                </p>
+                <div className="flex items-center gap-0.5 mt-1" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((idx) => (
+                    <Star
+                      key={idx}
+                      className={`w-3.5 h-3.5 ${
+                        idx < filledStars
+                          ? 'fill-current text-[#7CE07E]'
+                          : 'text-white/30'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+              <div className="border-l border-white/15 pl-4 text-xs">
+                <p className="font-semibold text-white">
+                  {cms.business.googleReviewCount}+ {language === 'es' ? 'Reseñas Verificadas' : 'Verified Reviews'}
+                </p>
+                <p className="text-[#7CE07E] mt-0.5">
+                  Jupiter · Palm Beach County
+                </p>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Verified Reviews Grid (6 Reviews — No Dates Shown) */}
+        {hasReviews ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {cms.reviews.map((review) => {
+              const text = language === 'es' ? review.textEs : review.textEn;
+              const loc =
+                review.locationEn || review.locationEs
+                  ? language === 'es'
+                    ? review.locationEs
+                    : review.locationEn
+                  : review.location;
+              const serviceLabel =
+                language === 'es' ? review.serviceEs : review.serviceEn;
+              const cardStars = Math.max(1, Math.min(5, review.rating || 5));
+
+              return (
+                <article
+                  key={review.id}
+                  className="bg-[#222422] border border-white/12 hover:border-[#41AD49]/75 transition-colors rounded-xl p-6 flex flex-col justify-between gap-5 shadow-md"
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <div
+                        className="flex items-center gap-0.5"
+                        aria-label={`${cardStars} out of 5 stars`}
+                      >
+                        {[0, 1, 2, 3, 4].map((i) => (
+                          <Star
+                            key={i}
+                            className={`w-4 h-4 ${
+                              i < cardStars
+                                ? 'fill-current text-[#7CE07E]'
+                                : 'text-white/25'
+                            }`}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+
+                      <span className="text-[11px] font-medium text-[#7CE07E]">
+                        {serviceLabel || t.reviews.googleBadge}
+                      </span>
+                    </div>
+
+                    <div className="relative">
+                      <Quote
+                        className="w-5 h-5 text-[#41AD49] mb-2"
+                        aria-hidden="true"
+                      />
+                      <p className="text-sm text-[#F5F7F5]/92 leading-relaxed">{text}</p>
+                    </div>
+                  </div>
+
+                  <div className="pt-4 border-t border-white/12 flex items-center justify-between gap-2 text-xs">
+                    <div>
+                      <p className="font-semibold text-white">{review.author}</p>
+                      <p className="text-[#F5F7F5]/75 flex items-center gap-1 mt-0.5">
+                        <MapPin className="w-3 h-3 text-[#7CE07E]" aria-hidden="true" />
+                        <span>{loc}</span>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="space-y-6">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+              <div className="bg-[#222422] border border-[#41AD49]/40 rounded-xl p-5 flex items-start gap-3.5 shadow-md">
+                <div className="w-10 h-10 rounded-lg bg-[#2D9332]/25 border border-[#41AD49]/40 text-[#7CE07E] flex items-center justify-center shrink-0">
+                  <Star className="w-5 h-5 fill-current" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-display text-xl text-white">5.0★ Google</p>
+                  <p className="text-xs text-[#7CE07E] mt-0.5">
+                    {language === 'es'
+                      ? 'Reseñas verificadas en Jupiter'
+                      : 'Verified local client ratings'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-[#222422] border border-[#41AD49]/40 rounded-xl p-5 flex items-start gap-3.5 shadow-md">
+                <div className="w-10 h-10 rounded-lg bg-[#2D9332]/25 border border-[#41AD49]/40 text-[#7CE07E] flex items-center justify-center shrink-0">
+                  <Award className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-display text-xl text-white">
+                    {language === 'es' ? 'Desde 2012' : 'Est. 2012'}
+                  </p>
+                  <p className="text-xs text-[#F5F7F5]/80 mt-0.5">
+                    {language === 'es'
+                      ? 'Maquinaria moderna y puntualidad'
+                      : 'Modern Fleet · Fair & Reliable'}
+                  </p>
+                </div>
+              </div>
+
+              <div className="bg-[#222422] border border-[#41AD49]/40 rounded-xl p-5 flex items-start gap-3.5 shadow-md">
+                <div className="w-10 h-10 rounded-lg bg-[#2D9332]/25 border border-[#41AD49]/40 text-[#7CE07E] flex items-center justify-center shrink-0">
+                  <ShieldCheck className="w-5 h-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-display text-xl text-white">
+                    {language === 'es' ? 'Licenciados y Asegurados' : 'Licensed & Insured'}
+                  </p>
+                  <p className="text-xs text-[#F5F7F5]/80 mt-0.5">
+                    {language === 'es'
+                      ? 'Palm Beach y Martin County'
+                      : 'Palm Beach & Martin County'}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <a
+                href={JGS_GOOGLE_PROFILE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-[#222422] border border-white/15 hover:border-[#7CE07E] rounded-xl p-6 flex flex-col justify-between gap-6 transition-colors shadow-md"
+              >
+                <div className="space-y-4">
+                  <div className="w-10 h-10 rounded-lg bg-[#2D9332] text-white flex items-center justify-center">
+                    <Globe className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-xl text-white">
+                      Google Business Profile
+                    </h3>
+                    <p className="text-sm text-[#F5F7F5]/85 leading-relaxed">
+                      {language === 'es'
+                        ? 'Lee nuestras reseñas verificadas directamente en Google o comparte tu experiencia tras nuestro trabajo en tu propiedad.'
+                        : 'Read our verified customer reviews directly on Google Business or leave feedback after we complete your project.'}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7CE07E] group-hover:text-white transition-colors">
+                  <span>{language === 'es' ? 'Abrir Perfil en Google' : 'Open Google Profile'}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </span>
+              </a>
+
+              <a
+                href={JGS_FACEBOOK_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-[#222422] border border-white/15 hover:border-[#7CE07E] rounded-xl p-6 flex flex-col justify-between gap-6 transition-colors shadow-md"
+              >
+                <div className="space-y-4">
+                  <div className="w-10 h-10 rounded-lg bg-[#2D9332] text-white flex items-center justify-center">
+                    <MessageSquare className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-xl text-white">
+                      Facebook
+                    </h3>
+                    <p className="text-sm text-[#F5F7F5]/85 leading-relaxed">
+                      {language === 'es'
+                        ? 'Visita la página oficial de Jupiter Ground Service LLC en Facebook para actualizaciones, fotos o enviarnos un mensaje.'
+                        : 'Visit Jupiter Ground Service LLC on Facebook for job updates, community feedback, or to send us a direct message.'}
+                    </p>
+                  </div>
+                </div>
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#7CE07E] group-hover:text-white transition-colors">
+                  <span>{language === 'es' ? 'Visitar Facebook' : 'Visit Facebook Page'}</span>
+                  <ExternalLink className="w-4 h-4 shrink-0" aria-hidden="true" />
+                </span>
+              </a>
+            </div>
+          </div>
+        )}
+
+        {/* External Profile Links Bar */}
+        <div className="bg-[#222422] border border-[#41AD49]/40 rounded-xl p-5 sm:p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-sm font-semibold text-white">{sec.leaveReviewNote[language]}</p>
+            <p className="text-sm text-[#F5F7F5]/85 leading-relaxed">
+              {language === 'es'
+                ? 'Sirviendo a propietarios, fincas y comercios en Jupiter, Palm Beach Gardens, Tequesta, Loxahatchee, Stuart y todo Palm Beach County.'
+                : 'Serving landowners, homesteads, and builders across Jupiter, Palm Beach Gardens, Tequesta, Loxahatchee, Stuart & Palm Beach County.'}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+            <a
+              href={JGS_GOOGLE_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md bg-[#2D9332] hover:bg-[#217125] border border-[#7CE07E]/50 text-white px-3.5 py-2 text-xs font-bold transition-colors whitespace-nowrap"
+            >
+              <span>Google Business</span>
+              <ExternalLink className="w-3.5 h-3.5 text-white shrink-0" aria-hidden="true" />
+            </a>
+            <a
+              href={JGS_FACEBOOK_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-md border border-[#7CE07E]/50 hover:border-[#7CE07E] text-[#7CE07E] hover:text-white px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap"
+            >
+              <span>Facebook</span>
+              <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
